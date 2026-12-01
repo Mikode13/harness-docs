@@ -1,7 +1,7 @@
 # Open-model research: provider portability and specialization
 
-**Status:** Proposed experiment; not yet executed. **Scope:** Research alongside the personal MVP,
-not an MVP gate. **Updated:** 2026-11-26.
+**Status:** Approved as a future milestone; not yet executed. **Scope:** Research after the
+personal MVP's scope, not an MVP gate. **Updated:** 2026-12-01.
 
 ## Why
 
@@ -100,9 +100,9 @@ fine-tuned.
 
 ## Boundaries and next actions
 
-- **Now:** document benchmarks, verify NodeClub terms/access, and test one external open-model
+- **First:** document benchmarks, verify NodeClub terms/access, and test one external open-model
   endpoint via the LLM interface; keep costs and time capped.
-- **Next:** compare Qwen/Gemma in local or rented GPU inference after the first results.
+- **Then:** compare Qwen/Gemma in local or rented GPU inference after the first results.
 - **Later:** training infrastructure, datasets, specialized adapters, model registry and router
   integration.
 - **Not now:** requiring NodeClub, Ollama, any paid plan, a GPU purchase, multi-user hosting, or

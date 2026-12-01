@@ -13,12 +13,12 @@ requirements.
 The end-to-end product has not been built yet. These documents define the target; each
 project's own `docs/architecture.md` describes what that project is today.
 
-| Project                         | Available today                                                        | Still planned                                                                  |
-| ------------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| `harness`                       | Agent SDK adapters, a model API tool loop, workflows and code recovery | Durable conversation snapshots and the product's required observation contract |
-| `harness-cli`                   | Local interactive and single-turn execution through Agent SDKs         | Server mode and an independent local conversation store                        |
-| `harness-api`                   | An HTTP scaffold with `GET /health`                                    | Agent execution, authentication, persistence and client events                 |
-| Contract package and mobile app | Not created                                                            | Shared event types and a mobile client                                         |
+| Project                         | Available today                                                                                                            | Still planned                                           |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| `harness`                       | Agent SDK adapters, a model API tool loop, workflows, code recovery, snapshots of completed runs and an ordered run record | Continuing from a checkpoint inside a run               |
+| `harness-cli`                   | Local interactive and single-turn execution through Agent SDKs                                                             | Server mode and an independent local conversation store |
+| `harness-api`                   | Sessions, prompts and their events in PostgreSQL behind an API key                                                         | Agent execution, workspaces and live client events      |
+| Contract package and mobile app | Not created                                                                                                                | Shared event types and a mobile client                  |
 
 The MVP is for the maintainer's personal use. The
 [security design](design/security.md) separates its requirements from a later phase for
@@ -49,8 +49,9 @@ It will stay alongside the CLI's use through the API, with independent histories
 - The contract package (not created yet, name not decided): only types, for the product's
   state events. It depends on the harness. The API and the clients depend on it.
 - `harness-api` ([github.com/Mikode13/harness-api](https://github.com/Mikode13/harness-api)):
-  the server. It will depend on the harness and on the contract package. Today it is a
-  health-only scaffold with neither dependency.
+  the server. It will depend on the harness and on the contract package. Today it stores
+  sessions, prompts and their events in PostgreSQL behind an API key, runs no agent and has
+  neither dependency.
 - `harness-cli` ([github.com/Mikode13/harness-cli](https://github.com/Mikode13/harness-cli)):
   the terminal client. It currently depends on the harness and runs agents locally.
   Its own conversation store is planned

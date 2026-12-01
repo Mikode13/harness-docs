@@ -16,8 +16,8 @@ own `docs/`. It does not own engineering policy either, which belongs to
 ## Architectural shape
 
 A flat set of Markdown documents, grouped by what a reader looks for. The product's
-documents are at the root and in two folders; the documents about this repository itself
-are in `docs/`. That is proportional to a repository whose only artifact is text.
+documents are at the root and in `flows/`, `design/` and `research/`; the documents about this
+repository itself are in `docs/`. That is proportional to a repository whose only artifact is text.
 
 ## Responsibilities and boundaries
 
