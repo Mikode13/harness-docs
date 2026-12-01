@@ -25,6 +25,8 @@ are in `docs/`. That is proportional to a repository whose only artifact is text
 | ---------------------- | ------------------------------------------------------------------------------- |
 | `README.md`            | The map: what the product is, its projects and how they depend on each other.   |
 | `mvp.md`               | The scope: requirements, acceptance, exclusions and the design agenda.          |
+| `roadmap.md`           | The delivery milestones, each with its state and the evidence for it.           |
+| `research/`            | Bounded experiments beside the MVP, such as open models; none is an MVP gate.   |
 | `glossary.md`          | The product's terms, and where other documents use a word differently.          |
 | `flows/`               | One document per flow, with its sequence diagram; `flows/README.md` lists them. |
 | `design/`              | What is decided about one area of the product, such as a run's lifecycle.       |

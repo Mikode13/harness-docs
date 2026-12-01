@@ -68,9 +68,8 @@ Every dependency points towards the harness, and the harness depends on none of 
 
 ## Reading the design
 
-Start with [the MVP scope](mvp.md), [product roadmap](roadmap.md) and
-[glossary](glossary.md), then use the
-[flow index](flows/README.md) to follow one user action. The [data model](design/data-model.md)
+Start with [the MVP scope](mvp.md), [product roadmap](roadmap.md) and [glossary](glossary.md),
+then use the [flow index](flows/README.md) to follow one user action. The [data model](design/data-model.md)
 shows the conceptual entities; physical tables, indexes and migrations belong to the API.
 [Harness needs](design/harness-needs.md) identifies library capabilities the product still
 requires.
