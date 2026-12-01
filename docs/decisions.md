@@ -895,3 +895,18 @@ ready to hand to an agent. #111 alone covers single agents only.
 
 **Consequences:** The harness's work before the API is #111, then #136, and #177 beside them.
 Continuing a workflow from a checkpoint inside a run waits.
+
+## Open models and provider portability are a future milestone
+
+**Decision:** The roadmap has a milestone for open models and provider portability:
+[`research/open-models.md`](../research/open-models.md) plans it, from a hosted open-model service
+and self-hosted runtimes to, later, specialized models. It is a future milestone, outside the MVP,
+and none of its results is an MVP gate.
+
+**Context:** Approved by the maintainer on 2026-12-01, while reviewing the
+[roadmap](../roadmap.md). [harness-docs#4](https://github.com/Mikode13/harness-docs/issues/4) had
+left training models of its own out of scope for now, to be looked at separately; this is that
+look, and it keeps training out of the MVP.
+
+**Consequences:** The roadmap lists the milestone as not started. The research document states
+which experiments come first, then and later; it decides no provider, purchase or training.

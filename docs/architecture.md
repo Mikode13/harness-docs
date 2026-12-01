@@ -16,8 +16,8 @@ own `docs/`. It does not own engineering policy either, which belongs to
 ## Architectural shape
 
 A flat set of Markdown documents, grouped by what a reader looks for. The product's
-documents are at the root and in two folders; the documents about this repository itself
-are in `docs/`. That is proportional to a repository whose only artifact is text.
+documents are at the root and in `flows/`, `design/` and `research/`; the documents about this
+repository itself are in `docs/`. That is proportional to a repository whose only artifact is text.
 
 ## Responsibilities and boundaries
 
@@ -25,6 +25,8 @@ are in `docs/`. That is proportional to a repository whose only artifact is text
 | ---------------------- | ------------------------------------------------------------------------------- |
 | `README.md`            | The map: what the product is, its projects and how they depend on each other.   |
 | `mvp.md`               | The scope: requirements, acceptance, exclusions and the design agenda.          |
+| `roadmap.md`           | The delivery milestones, each with its state and the evidence for it.           |
+| `research/`            | Bounded experiments beside the MVP, such as open models; none is an MVP gate.   |
 | `glossary.md`          | The product's terms, and where other documents use a word differently.          |
 | `flows/`               | One document per flow, with its sequence diagram; `flows/README.md` lists them. |
 | `design/`              | What is decided about one area of the product, such as a run's lifecycle.       |
