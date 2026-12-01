@@ -900,7 +900,8 @@ Continuing a workflow from a checkpoint inside a run waits.
 
 **Decision:** Uróboros is the name of the whole system: the harness, the CLI, the API and the
 mobile app. The dragon biting its tail is its emblem. It names the system, not an agent: each
-agent has a name of its own, which says what it specializes in, and shows which model it uses.
+agent has a name of its own, which says what it specializes in, and a run shows which model
+each agent used.
 
 **Context:** The maintainer chose the name and its emblem on 2026-11-25. On 2026-12-01 he said it
 names the whole system, to give it an identity of its own instead of a generic name, and that
