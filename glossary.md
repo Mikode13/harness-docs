@@ -32,7 +32,7 @@ conversation on a call to the model.
 ### Uróboros
 
 The public name of the personal assistant in the CLI and on mobile. Its emblem is the dragon
-biting its tail. A run still identifies the agent or workflow stage that performed each action.
+biting its tail. A run still shows which agent performed each action, inside a workflow too.
 
 ### User
 

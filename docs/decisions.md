@@ -902,8 +902,8 @@ Continuing a workflow from a checkpoint inside a run waits.
 
 **Context:** The maintainer chose one name for the assistant and its visual identity on 2026-11-25.
 
-**Consequences:** The header and assistant replies use Uróboros. Delegated activity identifies
-its actor. The terminal command remains `harness-cli`.
+**Consequences:** The header and assistant replies use Uróboros. A run still shows which agent
+performed each action, inside a workflow too. The terminal command remains `harness-cli`.
 
 ## Open models and provider portability are a future milestone
 
