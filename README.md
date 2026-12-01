@@ -1,10 +1,10 @@
 # harness-docs
 
-The design of the MiKode harness product, across its projects.
+The design of Uróboros, MiKode's AI project, across its repositories.
 
 ## The product
 
-MiKode is one personal place for conversations with agents. The user starts work from a CLI,
+Uróboros is one personal place for conversations with agents. The user starts work from a CLI,
 turns off the laptop while execution continues on a server, and continues the same
 conversation from a mobile app. The user can change agents or supported models without
 copying the conversation history between products. [`mvp.md`](mvp.md) holds the scope and the

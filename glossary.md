@@ -34,7 +34,8 @@ conversation on a call to the model.
 The name of the whole system: the harness, the CLI, the API and the mobile app, so that it has
 an identity of its own rather than a generic name. Its emblem is the dragon biting its tail. It
 names the system, not an agent: each agent has a name of its own, which says what it specializes
-in, and a run shows which agent and which model performed each action, inside a workflow too.
+in, and a run shows which agent and which model performed each action, inside a workflow too. Its
+command is the short `uro`. MiKode is the organization, and Uróboros is its AI project.
 
 ### User
 
@@ -249,8 +250,6 @@ These are not decided. They are inputs to system design (agenda items in
 user's message in the same order, the answer to an ask, and the harness's conversation stored
 as the harness gives it.
 
-- **A short name for commands.** The maintainer will likely call the commands `uro`, shorter
-  than Uróboros. Until that is decided, the CLI's command stays `harness-cli`.
 - **Stored summaries.** A summary the context uses might be stored, since it costs tokens
   and cannot be reproduced.
 - **A name for what the user writes.** The prompt is the user's text plus the context the

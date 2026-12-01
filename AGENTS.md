@@ -2,7 +2,7 @@
 
 ## Repository purpose
 
-`harness-docs` holds the design of the MiKode product across its projects: scope, glossary,
+`harness-docs` holds the design of the Uróboros product across its projects: scope, glossary,
 flows, design documents, and the decisions and learnings that cross projects. It holds no
 code. [`README.md`](README.md) maps the projects and the layout of this repository.
 

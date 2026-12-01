@@ -1,4 +1,4 @@
-# MiKode product roadmap
+# Uróboros roadmap
 
 This roadmap describes delivery milestones, not a promise of dates. The [MVP requirements](mvp.md)
 remain the source of truth for product scope; [flows](flows/README.md) describe behavior and the

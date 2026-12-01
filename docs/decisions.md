@@ -905,11 +905,15 @@ each agent used.
 
 **Context:** The maintainer chose the name and its emblem on 2026-11-25. On 2026-12-01 he said it
 names the whole system, to give it an identity of its own instead of a generic name, and that
-specialized agents will be named after what they do.
+specialized agents will be named after what they do. The same day he chose `uro` as the short
+command, and said that MiKode is the organization and Uróboros its AI project.
 
 **Consequences:** The CLI and the mobile app show Uróboros. A run shows which agent and which
-model performed each action, inside a workflow too. The terminal command remains `harness-cli`;
-a shorter one, `uro`, is likely and not decided.
+model performed each action, inside a workflow too. The command is the short `uro`; the CLI
+installs `harness-cli` today, and
+[harness-cli#27](https://github.com/Mikode13/harness-cli/issues/27) renames it. MiKode stays the
+name of the organization, which can hold other projects; the product's documents name the
+product Uróboros.
 
 ## Open models and provider portability are a future milestone
 

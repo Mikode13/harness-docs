@@ -1,4 +1,4 @@
-# MiKode product MVP
+# Uróboros MVP
 
 Scope consolidated on 2026-11-11; the vocabulary was defined on 2026-11-13 and is in the
 [glossary](glossary.md). This document records the agreed product requirements
@@ -14,7 +14,7 @@ scope. Implementation proposals in issues remain subject to the system-design pr
 
 ## Purpose
 
-Provide one personal place for conversations with MiKode agents. Start work from a CLI,
+Provide one personal place for conversations with Uróboros agents. Start work from a CLI,
 turn off the laptop while execution continues on the server, and continue the same
 conversation from a mobile app. Change agents or supported models without manually
 copying conversation history between products.
@@ -51,7 +51,7 @@ behavior; it does not prescribe an endpoint, schema or event transport.
 
 ### R01 — Own sessions
 
-Create, list, open, rename and delete sessions created in MiKode. Append messages to a
+Create, list, open, rename and delete sessions created in Uróboros. Append messages to a
 session's conversation. Clear a session: its current conversation is archived and a new,
 empty one starts in the same session, which keeps its title. Importing external chats and
 editing past message content are excluded. Persist the session and its conversations
@@ -192,9 +192,9 @@ retrieve them after a server restart and from another device, update them and re
 the updated content. Delete them and verify normal queries no longer return them. Use
 a retrieved memory in a later conversation without manually copying its text.
 
-### R13 — Retrieve other MiKode conversations
+### R13 — Retrieve other Uróboros conversations
 
-Provide tools to find and read relevant messages from the user's other MiKode
+Provide tools to find and read relevant messages from the user's other Uróboros
 conversations, archived ones included. This is separate from explicit memory and plan
 retrieval, and does not require importing conversations from other products.
 

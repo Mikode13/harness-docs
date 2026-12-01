@@ -5,7 +5,7 @@ in [`decisions.md`](decisions.md); future designs are identified explicitly.
 
 ## Purpose and scope
 
-`harness-docs` owns the design of the MiKode product where it crosses projects: the scope,
+`harness-docs` owns the design of the Uróboros product where it crosses projects: the scope,
 the vocabulary, the flows, the design documents and the decisions behind them. It holds no
 code and nothing depends on it at run time.
 
