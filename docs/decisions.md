@@ -896,14 +896,19 @@ ready to hand to an agent. #111 alone covers single agents only.
 **Consequences:** The harness's work before the API is #111, then #136, and #177 beside them.
 Continuing a workflow from a checkpoint inside a run waits.
 
-## Use Uróboros as the public assistant name
+## Uróboros names the whole system
 
-**Decision:** Use Uróboros in the CLI and on mobile. The dragon biting its tail is its emblem.
+**Decision:** Uróboros is the name of the whole system: the harness, the CLI, the API and the
+mobile app. The dragon biting its tail is its emblem. It names the system, not an agent: each
+agent has a name of its own, which says what it specializes in, and shows which model it uses.
 
-**Context:** The maintainer chose one name for the assistant and its visual identity on 2026-11-25.
+**Context:** The maintainer chose the name and its emblem on 2026-11-25. On 2026-12-01 he said it
+names the whole system, to give it an identity of its own instead of a generic name, and that
+specialized agents will be named after what they do.
 
-**Consequences:** The header and assistant replies use Uróboros. A run still shows which agent
-performed each action, inside a workflow too. The terminal command remains `harness-cli`.
+**Consequences:** The CLI and the mobile app show Uróboros. A run shows which agent and which
+model performed each action, inside a workflow too. The terminal command remains `harness-cli`;
+a shorter one, `uro`, is likely and not decided.
 
 ## Open models and provider portability are a future milestone
 
