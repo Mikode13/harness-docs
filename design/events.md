@@ -91,5 +91,9 @@ Not decided.
   user's was not discussed.
 - **Whether the harness offers the error as an event too.** Only the final answer and the
   ask were named as needs.
+- **How an event names the agent and the model that acted.** A run shows which agent and which
+  model performed each action ([Uróboros](../glossary.md#uróboros)). The harness's record names
+  the agent of a question and of an approval request, and its progress names the agent too.
+  Which of the product's events carry the agent and the model, and how, is not decided.
 - **The transport.** See the open points of
   [prompt-and-reconnect](../flows/prompt-and-reconnect.md#open-points).

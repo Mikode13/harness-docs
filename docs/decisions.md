@@ -896,6 +896,27 @@ ready to hand to an agent. #111 alone covers single agents only.
 **Consequences:** The harness's work before the API is #111, then #136, and #177 beside them.
 Continuing a workflow from a checkpoint inside a run waits.
 
+## Uróboros names the whole system
+
+**Decision:** Uróboros is the name of the whole system: the harness, the CLI, the API and the
+mobile app. The dragon biting its tail is its emblem. It names the system, not an agent: each
+agent has a name of its own, which says what it specializes in, and a run shows which model
+each agent used.
+
+**Context:** The maintainer chose the name and its emblem on 2026-11-25. On 2026-12-01 he said it
+names the whole system, to give it an identity of its own instead of a generic name, and that
+specialized agents will be named after what they do. The same day he chose `uro` as the short
+command, and said that MiKode is the organization and Uróboros its AI project.
+
+**Consequences:** The CLI and the mobile app show Uróboros. A run shows which agent and which
+model performed each action, inside a workflow too. Showing the model is an improvement after
+the MVP: [R07](../mvp.md#r07--observe-progress-and-receive-notifications) asks only for the
+acting agent when the work needs it. The command is the short `uro`; the CLI
+installs `harness-cli` today, and
+[harness-cli#27](https://github.com/Mikode13/harness-cli/issues/27) renames it. MiKode stays the
+name of the organization, which can hold other projects; the product's documents name the
+product Uróboros.
+
 ## Open models and provider portability are a future milestone
 
 **Decision:** The roadmap has a milestone for open models and provider portability:

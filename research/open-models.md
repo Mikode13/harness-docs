@@ -5,7 +5,7 @@ personal MVP's scope, not an MVP gate. **Updated:** 2026-12-01.
 
 ## Why
 
-MiKode should not be tied to one model provider. The short-term hypothesis is that a hosted or
+Uróboros should not be tied to one model provider. The short-term hypothesis is that a hosted or
 self-hosted open-weight model can support at least some harness tasks at acceptable quality and
 predictable cost. The longer-term vision is a personal-agent platform where tools, context, memory,
 workflows and specialized models can be combined independently.

@@ -29,6 +29,16 @@ conversation on a call to the model.
 
 ## Settled terms
 
+### Uróboros
+
+The name of the whole system: the harness, the CLI, the API and the mobile app, so that it has
+an identity of its own rather than a generic name. Its emblem is the dragon biting its tail. It
+names the system, not an agent: each agent has a name of its own, which says what it specializes
+in, and a run shows which agent and which model performed each action, inside a workflow too;
+showing the model is an improvement after the MVP. Its command will be the short `uro`, not built
+yet ([harness-cli#27](https://github.com/Mikode13/harness-cli/issues/27)). MiKode is the
+organization, and Uróboros is its AI project.
+
 ### User
 
 A person who may use the product: the maintainer in the MVP, and after it a few people he
