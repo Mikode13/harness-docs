@@ -34,8 +34,9 @@ conversation on a call to the model.
 The name of the whole system: the harness, the CLI, the API and the mobile app, so that it has
 an identity of its own rather than a generic name. Its emblem is the dragon biting its tail. It
 names the system, not an agent: each agent has a name of its own, which says what it specializes
-in, and a run shows which agent and which model performed each action, inside a workflow too. Its
-command is the short `uro`. MiKode is the organization, and Uróboros is its AI project.
+in, and a run shows which agent and which model performed each action, inside a workflow too;
+showing the model is an improvement after the MVP. Its command is the short `uro`. MiKode is the
+organization, and Uróboros is its AI project.
 
 ### User
 

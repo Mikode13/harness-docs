@@ -909,7 +909,9 @@ specialized agents will be named after what they do. The same day he chose `uro`
 command, and said that MiKode is the organization and Uróboros its AI project.
 
 **Consequences:** The CLI and the mobile app show Uróboros. A run shows which agent and which
-model performed each action, inside a workflow too. The command is the short `uro`; the CLI
+model performed each action, inside a workflow too. Showing the model is an improvement after
+the MVP: [R07](../mvp.md#r07--observe-progress-and-receive-notifications) asks only for the
+acting agent when the work needs it. The command is the short `uro`; the CLI
 installs `harness-cli` today, and
 [harness-cli#27](https://github.com/Mikode13/harness-cli/issues/27) renames it. MiKode stays the
 name of the organization, which can hold other projects; the product's documents name the
