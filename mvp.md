@@ -3,10 +3,10 @@
 Scope consolidated on 2026-11-11; the vocabulary was defined on 2026-11-13 and is in the
 [glossary](glossary.md). This document records the agreed product requirements
 across the harness, API, CLI and mobile app. It defines the target, not the current
-implementation: the API is still a health-endpoint scaffold. See
-[the API's architecture](https://github.com/Mikode13/harness-api/blob/main/docs/architecture.md)
-for its current state and
-[roadmap issue #1](https://github.com/Mikode13/harness-api/issues/1) for delivery tracking.
+implementation. For what the API does today, see
+[its architecture](https://github.com/Mikode13/harness-api/blob/main/docs/architecture.md) and
+[milestone 5 of the roadmap](roadmap.md#milestones);
+[roadmap issue #1](https://github.com/Mikode13/harness-api/issues/1) tracks its delivery.
 
 This is the scope reference for the MVP. Older issue descriptions that place custom
 agents, workflows, conversation retrieval or plans after the MVP are superseded by this
