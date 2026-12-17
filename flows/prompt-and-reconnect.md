@@ -90,7 +90,7 @@ API rejects a read for the previous id. Reopen the session and start after zero 
 id. Keep events from the two conversations separate. If the session is gone, remove it from
 view. The [HTTP contract] lists the request fields and response codes.
 
-[HTTP contract]: https://github.com/Mikode13/harness-api/blob/e06e14b63c24929b707e043c03ad254b286c55a1/docs/architecture.md#dependencies-and-contracts
+[HTTP contract]: https://github.com/Mikode13/harness-api/blob/8ac0e28f69922ac71c7d35bad5cbab71f1fddd3f/docs/architecture.md#dependencies-and-contracts
 
 ## What it rests on
 

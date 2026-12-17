@@ -945,16 +945,19 @@ archive work started on another device after a lost reply. Event numbers start a
 one in the new conversation. Reusing the previous number could hide the first messages.
 
 **Alternatives considered:** Identifying only the session on clear, or saving only an event
-number on reconnect, leaves the API unable to distinguish the two conversations. Existing
-readers can still request events by number alone.
+number on reconnect, leaves the API unable to distinguish the two conversations.
 
 **Consequences:** When the conversation changes, the client reopens the session and starts
 reading the new conversation after zero. Clearing it requires a new user action. A delete
 targets the whole session. When retrying a delete as the same user after a lost reply,
 the client can remove a previously visible session that is already gone.
 
+Older readers can still send an event number alone. They can miss the first messages after
+a clear because the API cannot check which conversation the number belongs to. Both product
+clients send the pair even when reading the first page.
+
 [API PR #33](https://github.com/Mikode13/harness-api/pull/33) records the
-[API decision](https://github.com/Mikode13/harness-api/blob/e06e14b63c24929b707e043c03ad254b286c55a1/docs/decisions.md#session-commands-and-conversation-scoped-cursors).
+[API decision](https://github.com/Mikode13/harness-api/blob/8ac0e28f69922ac71c7d35bad5cbab71f1fddd3f/docs/decisions.md#session-commands-and-conversation-scoped-cursors).
 The API documents the HTTP contract for both clients until the shared contract package in
 [roadmap milestone 6](../roadmap.md) is available.
 
