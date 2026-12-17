@@ -86,7 +86,7 @@ sequenceDiagram
    gone. Remove it locally. A missing session alone does not establish who deleted it or
    whether it ever existed. See the [HTTP contract] for the response codes.
 
-[HTTP contract]: https://github.com/Mikode13/harness-api/blob/8ac0e28f69922ac71c7d35bad5cbab71f1fddd3f/docs/architecture.md#dependencies-and-contracts
+[HTTP contract]: https://github.com/Mikode13/harness-api/blob/main/docs/architecture.md#dependencies-and-contracts
 
 ## Open points
 

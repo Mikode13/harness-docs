@@ -41,11 +41,12 @@ settled from its open points.
 
 ## Dependencies and contracts
 
-- **The product owns its decisions.** Code repositories link here. A document here may
-  cite a project's issue or its `docs/architecture.md`. One narrow exception applies to
-  [clear and replay](decisions.md#clear-and-replay-identify-the-conversation). The product
-  and API logs link to each other's entry for that shared decision. The product entry
-  stands on its own. The API owns the HTTP contract and implementation details.
+- **Shared decisions belong in both logs.** When a decision affects both the product and
+  a code repository, record it in both `docs/decisions.md` files. Each entry links to the
+  other on `main`. The product entry explains the behaviour clients share. The repository
+  entry explains how that project implements it. Each stands on its own.
+- **Projects own their implementation details.** Product documents may cite a project's
+  issue or its `docs/architecture.md` for the current contract.
 - **The harness is not a reader.** The harness does not know the product, so its documents
   do not link here. What the product needs from it is written here, in
   `design/harness-needs.md`, as something any consumer could want.
