@@ -12,20 +12,22 @@ gets a flow of its own below.
 How a session's workspace and git work across the flows, from preparing it to pushing, is put
 together in [workspace-and-git](../design/workspace-and-git.md).
 
-None of this is built yet.
+The diagrams show the target flows. “Partial” means that some API steps exist. The session
+commands and event pages in [API PR #33](https://github.com/Mikode13/harness-api/pull/33)
+still need the executor and client integrations for the full flows.
 
 ## The flows of the first slice
 
-| #   | Flow                                                     | Status                                                      |
-| --- | -------------------------------------------------------- | ----------------------------------------------------------- |
-| 1   | Send a prompt, execute and reconnect from another device | Written: [prompt-and-reconnect.md](prompt-and-reconnect.md) |
-| 2   | Ask and answer from another device                       | Written: [ask-and-answer.md](ask-and-answer.md)             |
-| 3   | Cancel                                                   | Written: [cancel.md](cancel.md)                             |
-| 4   | Restart of the server                                    | Written: [restart.md](restart.md)                           |
-| 5   | Create a session and set up its workspace                | Written: [create-session.md](create-session.md)             |
-| 6   | Clear and delete                                         | Written: [clear-and-delete.md](clear-and-delete.md)         |
-| 7   | See changes, restore code and push the branch            | Written: [changes-and-push.md](changes-and-push.md)         |
-| 8   | Authenticate a device                                    | Written: [authenticate.md](authenticate.md)                 |
+| #   | Flow                                                     | Status                                                       |
+| --- | -------------------------------------------------------- | ------------------------------------------------------------ |
+| 1   | Send a prompt, execute and reconnect from another device | Partial · [prompt-and-reconnect.md](prompt-and-reconnect.md) |
+| 2   | Ask and answer from another device                       | Written: [ask-and-answer.md](ask-and-answer.md)              |
+| 3   | Cancel                                                   | Written: [cancel.md](cancel.md)                              |
+| 4   | Restart of the server                                    | Written: [restart.md](restart.md)                            |
+| 5   | Create a session and set up its workspace                | Partial · [create-session.md](create-session.md)             |
+| 6   | Clear and delete                                         | Partial · [clear-and-delete.md](clear-and-delete.md)         |
+| 7   | See changes, restore code and push the branch            | Written: [changes-and-push.md](changes-and-push.md)          |
+| 8   | Authenticate a device                                    | Partial · [authenticate.md](authenticate.md)                 |
 
 Flows beyond the first slice, such as changing the agent or model, delegation, memory and
 plans, are designed after these.

@@ -2,7 +2,9 @@
 
 How a session comes to exist, how it gets its title and its projects, and how its workspace
 is prepared. The maintainer closed this flow on 2026-11-15. The terms are in the
-[glossary](../glossary.md). None of it is built yet.
+[glossary](../glossary.md). The API creates sessions without projects on the first
+prompt. [API PR #33](https://github.com/Mikode13/harness-api/pull/33) adds renaming.
+Project setup and execution are still planned.
 
 A session is not created by a step of its own. It is created by the first prompt sent to it,
 and its workspace is prepared by the first run.
@@ -93,7 +95,9 @@ sequenceDiagram
 - **A session always has a title.** The API gives it a default one when it creates the
   session: the text of the first prompt, cut short. No model is called for it.
 - **The user can rename it, and a title the user set is never replaced.** The session keeps
-  a mark that its title is the user's, so nothing automatic changes it later.
+  a mark that its title is the user's, so nothing automatic changes it later. The remote CLI
+  and mobile app display the returned title. The API applies the same one-line, 60-character
+  limit to default and user titles.
 
 ### Which projects a session works in
 

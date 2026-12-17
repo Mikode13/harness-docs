@@ -1,8 +1,8 @@
 # Events
 
 What an event is in the product, who defines each kind, and how a client receives them. The
-maintainer closed this on 2026-11-15. The terms are in the [glossary](../glossary.md). None
-of it is built yet.
+maintainer closed this on 2026-11-15. The terms are in the [glossary](../glossary.md). The API
+stores numbered user messages. Live delivery and state events are still planned.
 
 ## Two families
 
@@ -77,7 +77,9 @@ A client receives events through subscriptions; see the flows
 
 Everything a client shows of a conversation, what the user sent and every event, shares one
 order: each takes its number from the same count of that conversation. A client shows them
-in that order, and reconnects by saying the last number it saw.
+in that order. On reconnect it sends the conversation id and the last number it saw in
+that conversation. A clear starts a new sequence. See
+[reading stored events](../flows/prompt-and-reconnect.md#reading-stored-events).
 
 ## Open points
 

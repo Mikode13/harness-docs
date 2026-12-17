@@ -931,3 +931,28 @@ look, and it keeps training out of the MVP.
 
 **Consequences:** The roadmap lists the milestone as not started. The research document states
 which experiments come first, then and later; it decides no provider, purchase or training.
+
+## Clear and replay identify the conversation
+
+**Decision:** The remote CLI and mobile app send the `conversationId` they saw when they
+ask to [clear a session](../flows/clear-and-delete.md#clear). A retry keeps that id.
+When [reading events](../flows/prompt-and-reconnect.md#reading-stored-events), both clients
+pair the last event number with its conversation id and send both on subsequent reads.
+
+**Context:** A session keeps its id after a clear. If a reply is lost, a repeated clear
+could archive work started on another device. Event numbers start again at one in the
+new conversation. Reusing the previous number could hide the first messages.
+
+**Alternatives considered:** Identifying only the session on clear, or saving only an event
+number on reconnect, leaves the API unable to distinguish the two conversations. Existing
+readers can still request events by number alone.
+
+**Consequences:** When the conversation changes, the client reopens the session and starts
+reading the new conversation after zero. Clearing it requires a new user action. A delete
+targets the whole session. When retrying a delete as the same user after a lost reply,
+the client can remove a previously visible session that is already gone.
+
+[API PR #33](https://github.com/Mikode13/harness-api/pull/33) records the
+[API decision](https://github.com/Mikode13/harness-api/blob/d5bb23ad24b40232a55bd9f35f6d682f5aa4a53c/docs/decisions.md#session-commands-and-conversation-scoped-cursors).
+The API documents the HTTP contract for both clients until the shared contract package in
+[roadmap milestone 6](../roadmap.md) is available.
