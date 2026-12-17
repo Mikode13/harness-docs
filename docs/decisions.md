@@ -117,6 +117,13 @@ each code repository's `AGENTS.md` points here and requires the flow to be updat
 change. harness-api's pull requests #21, #22 and #23, which added these documents there, are
 replaced by this repository.
 
+**Update (2026-12-17).** The [shared decision rule](architecture.md#dependencies-and-contracts)
+supersedes one-way linking for decisions that affect both the product and a code repository.
+The API and CLI already required both logs to link to each other. A one-way link left
+readers of the product decision without a path to the implementation rationale. Each log
+now records its own part and links to the other entry on `main`, so links survive a squash
+merge. Ownership of the documents stays the same.
+
 ## Events come in two families, and a contract package defines the product's
 
 **Decision:** An event is one of two kinds. What happens inside a run, such as a tool's
