@@ -81,15 +81,16 @@ The remote CLI and mobile app keep the pair `(conversationId, last event number)
 conversation starts with event one. Open the session to find the active `conversationId`.
 Use zero if there is no saved number for that id.
 
-Send the id together with `after` and a page size (`limit`). Apply the events in order.
-Advance `after` to the last event applied and continue while `hasMore` is true. An empty
-page leaves the number unchanged. Existing readers may omit the id, but then the API cannot
-check which conversation a number belongs to.
+Request each page with that id and number. Apply events in order, remember the last
+number applied and continue while more events are available. An empty page leaves the
+number unchanged.
 
 If a [clear](clear-and-delete.md#clear) changes the active conversation between pages, the
-API rejects a read for the previous id with 409. Reopen the session and start after zero
-for the new id. Keep events from the two conversations separate. If the session is gone,
-remove it from view.
+API rejects a read for the previous id. Reopen the session and start after zero for the new
+id. Keep events from the two conversations separate. If the session is gone, remove it from
+view. The [HTTP contract] lists the request fields and response codes.
+
+[HTTP contract]: https://github.com/Mikode13/harness-api/blob/e06e14b63c24929b707e043c03ad254b286c55a1/docs/architecture.md#dependencies-and-contracts
 
 ## What it rests on
 

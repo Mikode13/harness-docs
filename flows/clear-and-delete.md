@@ -82,9 +82,11 @@ sequenceDiagram
    Retrying an accepted prompt returns its original acknowledgement without reopening the
    session. See [create-session](create-session.md).
 6. **A lost reply does not require another confirmation.** When retrying a delete for the
-   same previously visible session as the same user, treat a missing session (404) as already
+   same previously visible session as the same user, treat a missing session as already
    gone. Remove it locally. A missing session alone does not establish who deleted it or
-   whether it ever existed.
+   whether it ever existed. See the [HTTP contract] for the response codes.
+
+[HTTP contract]: https://github.com/Mikode13/harness-api/blob/e06e14b63c24929b707e043c03ad254b286c55a1/docs/architecture.md#dependencies-and-contracts
 
 ## Open points
 

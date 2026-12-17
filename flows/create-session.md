@@ -96,8 +96,9 @@ sequenceDiagram
   session: the text of the first prompt, cut short. No model is called for it.
 - **The user can rename it, and a title the user set is never replaced.** The session keeps
   a mark that its title is the user's, so nothing automatic changes it later. The remote CLI
-  and mobile app display the returned title. The API applies the same one-line, 60-character
-  limit to default and user titles.
+  and mobile app display the returned title. The same
+  [title rules](../docs/decisions.md#session-titles-share-one-limit) apply on creation and
+  rename.
 
 ### Which projects a session works in
 

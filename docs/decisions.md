@@ -939,9 +939,10 @@ ask to [clear a session](../flows/clear-and-delete.md#clear). A retry keeps that
 When [reading events](../flows/prompt-and-reconnect.md#reading-stored-events), both clients
 pair the last event number with its conversation id and send both on subsequent reads.
 
-**Context:** A session keeps its id after a clear. If a reply is lost, a repeated clear
-could archive work started on another device. Event numbers start again at one in the
-new conversation. Reusing the previous number could hide the first messages.
+**Context:** The maintainer's review of API PR #33 on 2026-12-17 called out both rules
+as shared client behaviour. A session keeps its id after a clear. A repeated clear could
+archive work started on another device after a lost reply. Event numbers start again at
+one in the new conversation. Reusing the previous number could hide the first messages.
 
 **Alternatives considered:** Identifying only the session on clear, or saving only an event
 number on reconnect, leaves the API unable to distinguish the two conversations. Existing
@@ -953,6 +954,18 @@ targets the whole session. When retrying a delete as the same user after a lost 
 the client can remove a previously visible session that is already gone.
 
 [API PR #33](https://github.com/Mikode13/harness-api/pull/33) records the
-[API decision](https://github.com/Mikode13/harness-api/blob/d5bb23ad24b40232a55bd9f35f6d682f5aa4a53c/docs/decisions.md#session-commands-and-conversation-scoped-cursors).
+[API decision](https://github.com/Mikode13/harness-api/blob/e06e14b63c24929b707e043c03ad254b286c55a1/docs/decisions.md#session-commands-and-conversation-scoped-cursors).
 The API documents the HTTP contract for both clients until the shared contract package in
 [roadmap milestone 6](../roadmap.md) is available.
+
+## Session titles share one limit
+
+**Decision:** Apply the same whitespace cleanup and 60-character limit when creating or
+[renaming a session](../flows/create-session.md). The API returns the resulting title.
+
+**Context:** The maintainer proposed matching the default title rules in the 2026-12-17
+review of [API PR #33](https://github.com/Mikode13/harness-api/pull/33). An unrestricted
+rename could turn a single entry in the session list into several lines of text.
+
+**Consequences:** Both clients display the stored title. A long name can be shortened,
+so a client replaces its draft with the title returned after a successful rename.

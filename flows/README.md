@@ -12,9 +12,9 @@ gets a flow of its own below.
 How a session's workspace and git work across the flows, from preparing it to pushing, is put
 together in [workspace-and-git](../design/workspace-and-git.md).
 
-The diagrams show the target flows. “Partial” means that some API steps exist. The session
-commands and event pages in [API PR #33](https://github.com/Mikode13/harness-api/pull/33)
-still need the executor and client integrations for the full flows.
+The diagrams show the target flows. “Partial” includes API steps implemented in
+[API PR #33](https://github.com/Mikode13/harness-api/pull/33). It does not imply deployment
+or support in the remote CLI or mobile app.
 
 ## The flows of the first slice
 
