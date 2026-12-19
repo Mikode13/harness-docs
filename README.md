@@ -85,10 +85,10 @@ fetching and summarization components are not implemented or a settled security 
 A document lives with the owner of what it describes. The test: if the document would still
 be true after deleting a repository, it does not belong to that repository.
 
-Product-level documents are here: scope, glossary, flows, design, and the decisions and
-learnings that cross projects. Each code repository keeps its own `docs/architecture.md`,
-`docs/decisions.md` and `docs/learnings.md`, about how that repository is built, and links
-here, never the reverse. The harness's documents never describe the product.
+This repository holds the product scope, glossary, flows, design, decisions and learnings that
+cross projects. Each code repository documents its own architecture, decisions and learnings.
+A [shared decision](docs/architecture.md#dependencies-and-contracts) belongs in both logs,
+with each entry linking to the other. The harness's documents never describe the product.
 
 ## Layout
 

@@ -41,9 +41,12 @@ settled from its open points.
 
 ## Dependencies and contracts
 
-- **Links point here, never out to a project's internals.** The code repositories link to
-  these documents from their `AGENTS.md`. A document here may link to a project's issue or
-  to its `docs/architecture.md`, but does not describe how that project is built.
+- **Shared decisions belong in both logs.** When a decision affects both the product and
+  a code repository, record it in both `docs/decisions.md` files. Each entry links to the
+  other on `main`. The product entry explains the behaviour clients share. The repository
+  entry explains how that project implements it. Each stands on its own.
+- **Projects own their implementation details.** Product documents may cite a project's
+  issue or its `docs/architecture.md` for the current contract.
 - **The harness is not a reader.** The harness does not know the product, so its documents
   do not link here. What the product needs from it is written here, in
   `design/harness-needs.md`, as something any consumer could want.

@@ -3,7 +3,8 @@
 How the API knows which user a request comes from. The maintainer decided it on 2026-11-15
 and gave each user a key on 2026-11-19, in
 [security](../design/security.md#an-api-key-for-each-user); this document puts it in order. The terms
-are in the [glossary](../glossary.md). None of it is built yet.
+are in the [glossary](../glossary.md). The API checks keys on session requests. Authentication
+for live subscriptions awaits the subscription transport.
 
 ## The flow
 

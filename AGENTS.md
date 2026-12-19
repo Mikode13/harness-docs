@@ -48,8 +48,10 @@ A change is coherent when all of these hold. A review checks them.
 
 A document lives with the owner of what it describes. The test: if the document would still
 be true after deleting a repository, it does not belong to that repository. Product-level
-documents are here. A code repository's `docs/architecture.md`, `docs/decisions.md` and
-`docs/learnings.md` describe how that repository is built and link here, never the reverse.
+documents are here. Each code repository documents its own implementation. When a decision
+affects both the product and a code repository, record it in both `docs/decisions.md` files
+and link the two entries to each other on `main`. See the
+[ownership rules](docs/architecture.md#dependencies-and-contracts).
 The harness's documents never describe the product.
 
 The repository follows the standards in

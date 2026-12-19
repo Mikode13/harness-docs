@@ -117,6 +117,13 @@ each code repository's `AGENTS.md` points here and requires the flow to be updat
 change. harness-api's pull requests #21, #22 and #23, which added these documents there, are
 replaced by this repository.
 
+**Update (2026-12-17).** The [shared decision rule](architecture.md#dependencies-and-contracts)
+supersedes one-way linking for decisions that affect both the product and a code repository.
+The API and CLI already required both logs to link to each other. A one-way link left
+readers of the product decision without a path to the implementation rationale. Each log
+now records its own part and links to the other entry on `main`, so links survive a squash
+merge. Ownership of the documents stays the same.
+
 ## Events come in two families, and a contract package defines the product's
 
 **Decision:** An event is one of two kinds. What happens inside a run, such as a tool's
@@ -931,3 +938,46 @@ look, and it keeps training out of the MVP.
 
 **Consequences:** The roadmap lists the milestone as not started. The research document states
 which experiments come first, then and later; it decides no provider, purchase or training.
+
+## Clear and replay identify the conversation
+
+**Decision:** The remote CLI and mobile app send the `conversationId` they saw when they
+ask to [clear a session](../flows/clear-and-delete.md#clear). A retry keeps that id.
+When [reading events](../flows/prompt-and-reconnect.md#reading-stored-events), both clients
+pair the last event number with its conversation id and send both on subsequent reads.
+
+**Context:** The maintainer adopted both rules after the review of
+[API PR #33](https://github.com/Mikode13/harness-api/pull/33) on 2026-12-17. A session
+keeps its id after a clear. If a reply is lost, a repeated clear could archive work started
+on another device. Event numbers start again at one in the new conversation. Reusing the
+previous number could hide the first messages.
+
+**Alternatives considered:** Identifying only the session on clear, or saving only an event
+number on reconnect, leaves the API unable to distinguish the two conversations.
+
+**Consequences:** When the conversation changes, the client reopens the session and starts
+reading the new conversation after zero. Clearing it requires a new user action. A delete
+targets the whole session. When retrying a delete as the same user after a lost reply,
+the client can remove a previously visible session that is already gone.
+
+Older readers can still send an event number alone. They can miss the first messages after
+a clear because the API cannot check which conversation the number belongs to. Both product
+clients send the pair even when reading the first page.
+
+See the [API decision](https://github.com/Mikode13/harness-api/blob/main/docs/decisions.md#session-commands-and-conversation-scoped-cursors).
+The API documents the HTTP contract for both clients until the shared contract package in
+[roadmap milestone 6](../roadmap.md) is available.
+
+## Session titles share one limit
+
+**Decision:** Apply the same whitespace cleanup and limit of 60 Unicode code points when
+creating or [renaming a session](../flows/create-session.md). The API returns the resulting
+title.
+
+**Context:** The maintainer adopted this rule after the review of
+[API PR #33](https://github.com/Mikode13/harness-api/pull/33) on 2026-12-17. An unrestricted
+rename could turn a single entry in the session list into several lines of text.
+
+**Consequences:** A single emoji can contain several code points. Both clients replace
+the draft with the title the API returns after a successful rename. See the
+[API decision](https://github.com/Mikode13/harness-api/blob/main/docs/decisions.md#session-titles-from-prompts-and-renames).

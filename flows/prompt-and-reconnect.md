@@ -2,8 +2,9 @@
 
 The central scenario of R02 of [mvp.md](../mvp.md): the user sends a prompt from one device,
 that device goes away, the run goes on in the server, and the user picks the conversation up
-from a second device. The terms are in the [glossary](../glossary.md). None of it is built
-yet.
+from a second device. The terms are in the [glossary](../glossary.md). The API accepts
+prompts and stores numbered events. [API PR #33](https://github.com/Mikode13/harness-api/pull/33)
+adds session opening and paged reads. Execution and live subscriptions are still planned.
 
 The flow starts with a session that already exists. Creating a session and setting up its
 workspace is a flow of its own: [create-session](create-session.md).
@@ -36,7 +37,7 @@ sequenceDiagram
     Note over C: disconnects, and the run goes on
 
     S->>A: lists the sessions and opens one
-    S->>A: subscribes, after the last number it saw
+    S->>A: Subscribe with the conversation id and last event number
     A->>D: reads the events after that number
     A-->>S: the events it missed, then each new one
 
@@ -63,15 +64,33 @@ sequenceDiagram
 5. **Each event is stored, then delivered.** The API gives the event its number, in order
    within the conversation, stores it, and only then sends it to whoever is subscribed.
 6. **The client disconnects and the run goes on.** A disconnection never cancels a run.
-7. **A second device lists the sessions, opens one and subscribes**, saying the last number
-   it saw. The API sends it the events after that number, and then each new one as it
-   happens. A device that has seen nothing gets them all.
+7. **A second device lists the sessions, opens one and subscribes**, giving the active
+   conversation id and the last event number it saw in that conversation. The API sends
+   the events after that number, then each new one as it happens. A device that has seen
+   nothing gets them all.
 8. **The run ends.** The executor hands over the final answer and the run's snapshot. The
    API stores both, and only then ends the run as `completed`. The final answer is delivered
    as one more event.
 
 A device that reconnects after a network failure does the same as the second device in
 step 7. There is one mechanism for both.
+
+## Reading stored events
+
+The remote CLI and mobile app keep the pair `(conversationId, last event number)`. A new
+conversation starts with event one. Open the session to find the active `conversationId`.
+Use zero if there is no saved number for that id.
+
+Request each page with that id and number. Apply events in order, remember the last
+number applied and continue while more events are available. An empty page leaves the
+number unchanged.
+
+If a [clear](clear-and-delete.md#clear) changes the active conversation between pages, the
+API rejects a read for the previous id. Reopen the session and start after zero for the new
+id. Keep events from the two conversations separate. If the session is gone, remove it from
+view. The [HTTP contract] lists the request fields and response codes.
+
+[HTTP contract]: https://github.com/Mikode13/harness-api/blob/main/docs/architecture.md#dependencies-and-contracts
 
 ## What it rests on
 
