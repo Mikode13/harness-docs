@@ -35,9 +35,8 @@ The name of the whole system: the harness, the CLI, the API and the mobile app, 
 an identity of its own rather than a generic name. Its emblem is the dragon biting its tail. It
 names the system, not an agent: each agent has a name of its own, which says what it specializes
 in, and a run shows which agent and which model performed each action, inside a workflow too;
-showing the model is an improvement after the MVP. Its command will be the short `uro`, not built
-yet ([harness-cli#27](https://github.com/Mikode13/harness-cli/issues/27)). MiKode is the
-organization, and Uróboros is its AI project.
+showing the model is an improvement after the MVP. Its command is the short `uro`, which the CLI
+installs since its release 2.0.0. MiKode is the organization, and Uróboros is its AI project.
 
 ### User
 
@@ -241,7 +240,8 @@ reading it.
 
 It is not the conversation. The conversation is what the user reads; the snapshot is what
 the agent continues from. The harness offers one since its release 13.3.0, for one agent and for
-a workflow at the end of a run; see [design/harness-needs.md](design/harness-needs.md).
+a workflow at the end of a run; see [design/harness-needs.md](design/harness-needs.md). Since
+15.0.0 it also offers one for a [routed conversation](#in-the-harness).
 
 ## Open points
 
@@ -260,9 +260,11 @@ as the harness gives it.
 - **Code history belongs to the session.** The code history, which restores code (R09),
   might belong to the session and its workspace, so that it survives a clear.
 - **Terms to name later.** These are named when their flow is designed: a delegated run (R11),
-  memory and plan (R12) and device (R07). A user's agents and workflows are their
-  [configuration](#configuration); what it holds waits for R10's design. The
-  flow for R09 is written and still has no term for a point the code is restored to; see
+  memory and plan (R12), device (R07), and what the router chooses from (R10): the harness's
+  words for it are in the last section, and whether the product takes them is not decided. A
+  user's agents and workflows are their [configuration](#configuration); what it holds waits for
+  R10's design. The flow for R09 is written and still has no term for a point the code is
+  restored to; see
   [flows/changes-and-push.md](flows/changes-and-push.md#open-points).
 
 ## Words used elsewhere
@@ -278,8 +280,9 @@ Source: the harness's `docs/architecture.md`.
   `smart-hawk-4821`, and a run records the one it belongs to. It identifies an agent's
   runs; it is not the product's session, which has a title and is what the user lists.
 - **`Conversation`.** For `LLMAgent`, a tree of turns whose context is the path to one of
-  them. It lives in process as long as the agent, and persisting it waits for a session
-  manager. The product's conversation is stored and is the set of messages in a session.
+  them. It lives in process as long as the agent, unless the consumer takes a
+  [snapshot](#snapshot). The product's conversation is stored and is the set of messages in a
+  session.
 - **Run.** `Agent.run` is a run in the same sense: one execution for one prompt.
 - **Workspace and roots.** The harness's `workspace` option is a list of `roots`, each a
   folder with `read` or `write` access, which is the product's workspace and its roots. The
@@ -294,6 +297,17 @@ Source: the harness's `docs/architecture.md`.
   run as a `ContextSummaryPart`. The conversation keeps every turn and each call sends
   `compactedContext`, the context from the latest summary on. This matches the product's
   split between conversation and context.
+- **Router, route and routed conversation.** Since its release 15.0.0, the harness can put one
+  agent in front of several, the router, which chooses which of them runs each message. A route
+  is an agent or a workflow it can choose, with a name and a description: `chat`, which reads and
+  changes nothing, and `coding`, the workflow that changes a project, come with it, and the
+  consumer adds its own. A message that fits no route runs none. The routed conversation is what
+  the router remembers from one message to the next; it is not the product's conversation, which
+  the API stores whole.
+- **Execution settings.** The providers, models, efforts and way of paying, an API key or a
+  subscription, that a consumer lets the harness's own routes use.
+- **Task complexity.** How hard a request is, from `trivial` to `very_complex`. The router
+  estimates it, and an agent can reason more or less by it.
 - **History.** In the harness, history is the recovery store of what runs changed in a
   workspace, and `HistoryRun` is one of its runs. The MVP's "visible history" is the
   messages of a conversation.
