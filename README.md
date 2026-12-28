@@ -13,12 +13,12 @@ requirements.
 The end-to-end product has not been built yet. These documents define the target; each
 project's own `docs/architecture.md` describes what that project is today.
 
-| Project                         | Available today                                                                                                                                 | Still planned                                           |
-| ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| `harness`                       | Agent SDK adapters, a model API tool loop, workflows, a router among them, code recovery, snapshots of completed runs and an ordered run record | Continuing from a checkpoint inside a run               |
-| `harness-cli`                   | The command `uro`: local interactive and single-turn execution through Agent SDKs                                                               | Server mode and an independent local conversation store |
-| `harness-api`                   | Sessions, prompts and their events in PostgreSQL behind an API key                                                                              | Agent execution, workspaces and live client events      |
-| Contract package and mobile app | Not created                                                                                                                                     | Shared event types and a mobile client                  |
+| Project                         | Available today                                                                                                                                                              | Still planned                                           |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| `harness`                       | Agent SDK adapters, a model API tool loop, workflows, a router that chooses among agents and workflows, code recovery, snapshots of completed runs and an ordered run record | Continuing from a checkpoint inside a run               |
+| `harness-cli`                   | The command `uro`: local interactive and single-turn execution through Agent SDKs                                                                                            | Server mode and an independent local conversation store |
+| `harness-api`                   | Sessions, prompts and their events in PostgreSQL behind an API key                                                                                                           | Agent execution, workspaces and live client events      |
+| Contract package and mobile app | Not created                                                                                                                                                                  | Shared event types and a mobile client                  |
 
 The MVP is for the maintainer's personal use. The
 [security design](design/security.md) separates its requirements from a later phase for
